@@ -1,7 +1,3 @@
-# Lecture files
+# Teaching materials
 
-Upload your own PDF files here (or inside course subfolders). Add matching entries to assets/teaching-resources.js.
-
-Example: materials/operations-research/lecture-01.pdf
-
-For larger MP4 recordings, upload them to Google Drive and put the accessible share link in teaching-resources.js. You may also link PDFs or supplementary files hosted in Google Drive.
+Upload files inside the folder matching the course name. The site detects them automatically from the public GitHub repository. Files placed directly under materials/ have no course and will not be displayed. Only publish materials intended for public access.

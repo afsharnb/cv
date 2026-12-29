@@ -4,13 +4,13 @@ Open index.html locally to preview. To deploy, back up your GitHub cv repository
 
 Review before publishing: the Dean end date is April 2025 based on prior CV context; Walletifai is shown as Oct 2022 – Sep 2025, as confirmed. The portrait is the previously supplied AI-assisted portrait; replace assets/portrait.webp with an authentic photograph if preferred. Publication links are preserved; no publication counts or metrics have been invented. External links have not been live-verified.
 
-## Add a lecture (simple workflow)
+## Publish course materials automatically
+1. Open materials/ in GitHub and open the course folder (for example Applied Probability).
+2. Upload a PDF, MP4 or other supported file directly into that folder. Commit the change.
+3. After GitHub Pages deploys, open Resources. Click Refresh Materials if needed. No editing JavaScript for uploaded files.
 
-1. Upload a PDF into the repository's `materials/` folder, or upload it to Google Drive. For video recordings, Google Drive or an unlisted YouTube video is recommended.
-2. In Google Drive, grant viewer access to the intended students and copy the share link. Restricted Drive files require authorized accounts.
-3. In the GitHub repository, open `assets/teaching-resources.js` and click Edit (pencil icon). Copy the commented example object into the array without comment markers, fill in the course, title and real links, and save/commit. Leave unused link fields as empty strings. Separate multiple objects with a comma.
-4. After GitHub Pages deploys, open Teaching Resources. Students select their course or search by lecture title and open the available links.
+Supported files include PDFs, MP4, WebM, MOV, presentations, Office documents, notebooks, Python files, CSVs, archives and audio. Subfolders inside a course are supported. Filenames become display titles. Files directly inside materials/ are ignored.
 
-The section starts empty; no actual lecture files have been supplied. All GitHub Pages materials and links listed on this public website are visible to visitors. Use restricted Google Drive permissions for student-only files, and avoid committing student data or private materials to the public repository. The simple static version does not have a secure admin upload interface.
+External URLs (Drive, YouTube, etc.) can still be added using the optional existing assets/teaching-resources.js example. Keep the existing live file when updating so you do not overwrite any manually registered links. Large video files are better hosted externally. All files committed to this public repository are public.
 
-The standalone preview is a snapshot for reviewing the layout; future edits to teaching-resources.js appear in the GitHub deployment, not in the old standalone preview.
+Auto-detection uses the unauthenticated GitHub public tree API for afsharnb/cv on branch main, with a two-minute browser cache and manual refresh. If GitHub is rate-limited or unavailable, the UI shows cached materials if present and explains the issue. Newly committed files may need time to deploy. No server, personal token or API key is required.

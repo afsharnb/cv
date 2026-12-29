@@ -18,5 +18,11 @@
  * video links. Make sure students have permission to access shared files.
  */
 window.TEACHING_RESOURCES = [
-  // Add your lectures here.
+    {
+        course: "Random Processes",
+        title: "Session 01 — Random Processes"
+        pdf: "",
+        video: "https://my.files.ir/drive/s/qTcYmtPrO87OCXxVxoBt6WkswlUd4p",
+        supplementary: ""
+    }
 ];
