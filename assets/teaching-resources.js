@@ -1,0 +1,22 @@
+/*
+ * Teaching resources — edit this file whenever you publish a lecture.
+ *
+ * Copy the example below INSIDE the square brackets, remove the comment
+ * markers, and replace the example values with your real lecture details.
+ * Course names must match the Courses Taught section. Use an empty string
+ * for any material that is not available. Separate entries with commas.
+ *
+ * {
+ *   course: "Operations Research",
+ *   title: "Lecture 01 — Introduction",
+ *   pdf: "materials/operations-research/lecture-01.pdf",
+ *   video: "https://drive.google.com/file/d/YOUR_FILE_ID/view",
+ *   supplementary: ""
+ * },
+ *
+ * You can use GitHub-relative paths, Google Drive share links, or YouTube
+ * video links. Make sure students have permission to access shared files.
+ */
+window.TEACHING_RESOURCES = [
+  // Add your lectures here.
+];
