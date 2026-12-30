@@ -20,16 +20,23 @@
 window.TEACHING_RESOURCES = [
     {
         course: "Random Processes",
-        title: "pdf — Random Processes",
+        title: "Text Resources",
         pdf: "https://my.files.ir/drive/s/qTcYmtPrO87OCXxVxoBt6WkswlUd4p",
         video: "",
         supplementary: ""
     },
     {
         course: "Random Processes",
-        title: "Session 01 — Random Processes",
+        title: "Session 01 : 1-3",
         pdf: "",
         video: "https://my.files.ir/drive/s/ks9hHSKlzn5VKzAehSKQOYFjt8uifO",
+        supplementary: ""
+    },
+    {
+        course: "Random Processes",
+        title: "Session 01 : 4",
+        pdf: "",
+        video: "https://drive.google.com/file/d/1Te7jQ5wz0KXMJJFWsCALJigZgQt-5FYb/view?usp=drive_link",
         supplementary: ""
     }
 ];
