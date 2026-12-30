@@ -29,7 +29,7 @@ window.TEACHING_RESOURCES = [
         course: "Random Processes",
         title: "Session 01 : 1-3",
         pdf: "",
-        video: "https://my.files.ir/drive/s/ks9hHSKlzn5VKzAehSKQOYFjt8uifO",
+        video: "https://my.files.ir/drive/s/LiJ0A0TmZpQyGxgN6RDDqBHBuXdf5Y",
         supplementary: ""
     },
     {
@@ -43,7 +43,7 @@ window.TEACHING_RESOURCES = [
         course: "Random Processes",
         title: "Session 02 : 5-9",
         pdf: "",
-        video: "https://my.files.ir/drive/s/xgLRgfLwHuwxOzpxt9pvSNieCnojva",
+        video: "https://my.files.ir/drive/s/Dqo6X6657Lx3AlkxboiDiYFehQckck",
         supplementary: ""
     }
 ];
