@@ -36,7 +36,7 @@ window.TEACHING_RESOURCES = [
         course: "Random Processes",
         title: "Session 01 : 4",
         pdf: "",
-        video: "https://drive.google.com/file/d/1Te7jQ5wz0KXMJJFWsCALJigZgQt-5FYb/view?usp=drive_link",
+        video: "https://drive.google.com/file/d/1Te7jQ5wz0KXMJJFWsCALJigZgQt-5FYb/view?usp=sharing",
         supplementary: ""
     },
     {
