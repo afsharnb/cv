@@ -20,30 +20,37 @@
 window.TEACHING_RESOURCES = [
     {
         course: "Random Processes",
-        title: "Text Resources",
+        title: "Text : 20",
         pdf: "https://my.files.ir/drive/s/qTcYmtPrO87OCXxVxoBt6WkswlUd4p",
         video: "",
         supplementary: ""
     },
     {
         course: "Random Processes",
-        title: "Session 01 : 1-3",
+        title: "Session 01 : 01-03",
         pdf: "",
         video: "https://my.files.ir/drive/s/LiJ0A0TmZpQyGxgN6RDDqBHBuXdf5Y",
         supplementary: ""
     },
     {
         course: "Random Processes",
-        title: "Session 01 : 4",
+        title: "Session 01 : 04",
         pdf: "",
         video: "https://drive.google.com/file/d/1Te7jQ5wz0KXMJJFWsCALJigZgQt-5FYb/view?usp=sharing",
         supplementary: ""
     },
     {
         course: "Random Processes",
-        title: "Session 02 : 5-9",
+        title: "Session 02 : 05-09",
         pdf: "",
         video: "https://my.files.ir/drive/s/Dqo6X6657Lx3AlkxboiDiYFehQckck",
+        supplementary: ""
+    },
+    {
+        course: "Random Processes",
+        title: "Session 03 : 10-14",
+        pdf: "",
+        video: "https://my.files.ir/drive/s/9XPj3ISBZ13W21clIy1n8s74btaPIp",
         supplementary: ""
     }
 ];
