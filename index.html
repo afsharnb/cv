@@ -186,8 +186,9 @@
     return [...manual,...automatic.filter(row=>!used.has(row.links[0].url))]
       .sort((a,b)=>a.course.localeCompare(b.course)||a.title.localeCompare(b.title,undefined,{numeric:true,sensitivity:'base'}));
   }
-  function makeLink(link) {
+  function makeLink(link, row) {
     const a=document.createElement('a');a.className='resource-link';a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';
+    a.dataset.analyticsCourse=row.course; a.dataset.analyticsTitle=row.title; a.dataset.analyticsType=link.type;
     a.textContent=link.label+' ↗'; return a;
   }
   function render() {
@@ -209,7 +210,7 @@
       const title=document.createElement('h3');title.textContent=row.title;
       const course=document.createElement('p');course.className='resource-course-name';course.textContent=row.course;
       copy.append(title,course);first.append(mark,copy);
-      const links=document.createElement('div');links.className='resource-actions';row.links.forEach(l=>links.append(makeLink(l)));
+      const links=document.createElement('div');links.className='resource-actions';row.links.forEach(l=>links.append(makeLink(l,row)));
       article.append(first,links);results.append(article);
     }
   }
@@ -240,5 +241,84 @@
     const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:'180px'});
     observer.observe(document.getElementById('resources'));
   }else load();
+})();
+</script><script id="private-visitor-analytics">
+(() => {
+  'use strict';
+  const siteCode = 'afsharnb';
+  // Count visits only on the published academic site, never on local previews.
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(siteCode) ||
+      location.hostname !== 'afsharnb.github.io' ||
+      !location.pathname.startsWith('/cv/')) return;
+
+  const sectionNames = {
+    about:'About', profile:'Professional Profile', research:'Research',
+    experience:'Experience', governance:'Appointments', education:'Education',
+    teaching:'Teaching', resources:'Teaching Resources', skills:'Skills',
+    awards:'Awards', contact:'Contact'
+  };
+  const countedSections = new Set();
+  const sections = Object.keys(sectionNames).map(id => document.getElementById(id)).filter(Boolean);
+  let ready = false, timer;
+  function send(path, title, everyClick=false) {
+    if (!ready || typeof window.goatcounter?.count !== 'function') return false;
+    try {
+      window.goatcounter.count({path, title, event:true, referrer:'', no_session:everyClick});
+      return true;
+    } catch (_) { return false; }
+  }
+  function sectionAtReadingPosition() {
+    const header = document.querySelector('header');
+    const headerBottom = Math.max(0, header?.getBoundingClientRect().bottom || 0);
+    const y = headerBottom + (window.innerHeight-headerBottom)*0.32;
+    // Nested Resources should win over its parent Teaching section.
+    return sections.slice().reverse().find(el => {
+      const r=el.getBoundingClientRect();
+      return r.top <= y && r.bottom > y;
+    });
+  }
+  function countVisibleSection() {
+    if (document.visibilityState === 'hidden') return;
+    const el = sectionAtReadingPosition();
+    if (el && !countedSections.has(el.id) &&
+        send('section-'+el.id, 'Section: '+sectionNames[el.id])) {
+      countedSections.add(el.id);
+    }
+  }
+  function scheduleSection() {
+    clearTimeout(timer);
+    // Wait for scrolling to settle to avoid counting intermediate sections.
+    timer = setTimeout(countVisibleSection, 850);
+  }
+  function slug(value) {
+    return String(value || '').normalize('NFKC').toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'') || 'untitled';
+  }
+  function materialClick(event) {
+    if (!ready || !(event.target instanceof Element) ||
+        (event.type==='auxclick' && event.button!==1)) return;
+    const link = event.target.closest('a.resource-link');
+    if (!link || !link.closest('#resource-results')) return;
+    const {analyticsCourse:course, analyticsTitle:title, analyticsType:type} = link.dataset;
+    if (!course || !title || !type) return;
+    // No sharing URL, search query, personal details, or contact-form text is sent.
+    send(('material-'+slug(course)+'-'+slug(type)+'-'+slug(title)).slice(0,180),
+      ('Material: '+course+' | '+type+' | '+title).slice(0,200), true);
+  }
+  document.addEventListener('click',materialClick);
+  document.addEventListener('auxclick',materialClick);
+  window.addEventListener('scroll',scheduleSection,{passive:true});
+  window.addEventListener('resize',scheduleSection);
+  window.addEventListener('hashchange',scheduleSection);
+  document.addEventListener('visibilitychange',scheduleSection);
+  const tracker = document.createElement('script');
+  tracker.async = true;
+  tracker.src = 'https://gc.zgo.at/count.js';
+  tracker.setAttribute('data-goatcounter','https://'+siteCode+'.goatcounter.com/count');
+  tracker.addEventListener('load',() => {
+    ready = typeof window.goatcounter?.count === 'function';
+    if (ready) scheduleSection();
+  });
+  document.head.append(tracker);
 })();
 </script></body></html>
